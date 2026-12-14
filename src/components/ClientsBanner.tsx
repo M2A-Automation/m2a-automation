@@ -1,5 +1,3 @@
-import React from 'react';
-
 const ClientsBanner = () => {
   const clients = [
     {
@@ -8,8 +6,7 @@ const ClientsBanner = () => {
     },
     {
       name: 'Airbus',
-      logo: '/Airbus Logo.png',
-      isSpecial: true
+      logo: '/Airbus Logo.png'
     },
     {
       name: 'Vinci',

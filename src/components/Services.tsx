@@ -1,5 +1,4 @@
-import React from 'react';
-import { Settings, Cpu, Shield, Wrench, Monitor } from 'lucide-react';
+import { Settings, Shield, Wrench, Monitor } from 'lucide-react';
 
 const Services = () => {
   const services = [
@@ -30,7 +29,7 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-20 bg-black relative overflow-hidden">
+    <section id="services" className="py-20 scroll-mt-20 bg-black relative overflow-hidden">
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/20 to-transparent"></div>
       </div>

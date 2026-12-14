@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import 'animate.css';
 
@@ -17,13 +17,26 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const HEADER_HEIGHT = 80;
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
-    element?.scrollIntoView({ behavior: 'smooth' });
+    if (element) {
+      const targetTop = Math.max(
+        0,
+        element.getBoundingClientRect().top + window.scrollY - HEADER_HEIGHT
+      );
+      window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    }
     setIsMenuOpen(false);
   };
 
-  const sections = ['Accueil', 'Services', 'Réalisations', 'Contact'];
+  const sections = [
+    { label: 'Accueil', id: 'accueil' },
+    { label: 'Services', id: 'services' },
+    { label: 'Réalisations', id: 'realisations' },
+    { label: 'Contact', id: 'contact' },
+  ];
 
   const handleOverlayClick = () => {
     setIsMenuOpen(false);
@@ -47,24 +60,25 @@ const Header = () => {
               className="h-14 w-auto drop-shadow-[0_0_8px_rgba(250,204,21,0.8)] transition-transform duration-300 hover:scale-105 hover:drop-shadow-[0_0_15px_rgba(250,204,21,1)]"
               loading="lazy"
             />
-            <h1 className="text-xl font-orbitron font-extrabold text-yellow-400 drop-shadow-[0_0_6px_rgba(250,204,21,0.7)] transition-all duration-300 hover:drop-shadow-[0_0_12px_rgba(250,204,21,1)]">
+            <span className="text-xl font-orbitron font-extrabold text-yellow-400 drop-shadow-[0_0_6px_rgba(250,204,21,0.7)] transition-all duration-300 hover:drop-shadow-[0_0_12px_rgba(250,204,21,1)]">
               M2A <span className="text-white">Automation</span>
-            </h1>
+            </span>
           </div>
 
           {/* === MENU NAVIGATION === */}
           <nav className="hidden md:flex space-x-8">
             {sections.map((section) => (
               <button
-                key={section}
-                onClick={() => scrollToSection(section.toLowerCase())}
-                aria-label={`Aller à la section ${section}`}
+                key={section.id}
+                type="button"
+                onClick={() => scrollToSection(section.id)}
+                aria-label={`Aller à la section ${section.label}`}
                 className="text-gray-300 hover:text-yellow-500 transition-colors font-medium relative
                            after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-yellow-500
                            after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform
                            focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-opacity-50 rounded-sm"
               >
-                {section}
+                {section.label}
               </button>
             ))}
           </nav>
@@ -114,20 +128,19 @@ const Header = () => {
         }`}
       >
         <nav className="flex flex-col space-y-4 px-6">
-          {sections.map((section, index) => (
+          {sections.map((section) => (
             <button
-              key={section}
-              onClick={() => scrollToSection(section.toLowerCase())}
-              aria-label={`Aller à la section ${section}`}
+              key={section.id}
+              type="button"
+              onClick={() => scrollToSection(section.id)}
+              aria-label={`Aller à la section ${section.label}`}
               className={`text-white hover:text-yellow-500 transition-all duration-300 font-medium text-left
                          hover:bg-black/30 hover:pl-4 rounded-lg py-2 px-2 focus:outline-none focus:ring-2
                          focus:ring-yellow-500 focus:ring-opacity-50 animate__animated ${
-                           isMenuOpen
-                             ? 'animate__fadeInLeft animate__delay-' + (index + 1) + '00ms'
-                             : ''
+                           isMenuOpen ? 'animate__fadeInLeft' : ''
                          }`}
             >
-              {section}
+              {section.label}
             </button>
           ))}
         </nav>
