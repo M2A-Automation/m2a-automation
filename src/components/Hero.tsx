@@ -1,4 +1,3 @@
-import React from "react";
 import Terminal from "./Terminal";
 
 export default function Hero() {
@@ -12,7 +11,10 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center bg-black overflow-hidden px-6 text-center">
+    <section
+      id="accueil"
+      className="relative min-h-screen scroll-mt-20 pt-24 pb-12 flex flex-col items-center justify-center bg-black overflow-hidden px-6 text-center"
+    >
       
       {/* Fond circuit imprimé animé */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
@@ -79,7 +81,7 @@ export default function Hero() {
       {/* Logo + titre */}
       <div className="relative z-10 mb-10 flex flex-col items-center">
         <img
-          src="/Logo Initiales Nominatif Moderne Minimaliste Noir Coloré.png"
+          src="/logo-m2a.png"
           alt="M2A Automation Logo"
           className="w-36 md:w-48 mb-6 drop-shadow-[0_0_8px_rgba(250,204,21,0.8)] transition-transform duration-300 hover:scale-105 hover:drop-shadow-[0_0_15px_rgba(250,204,21,1)]"
         />

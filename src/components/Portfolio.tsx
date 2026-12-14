@@ -1,4 +1,3 @@
-import React from 'react';
 import { ExternalLink, Factory, Gauge, Database } from 'lucide-react';
 
 const Portfolio = () => {
@@ -27,7 +26,7 @@ const Portfolio = () => {
   ];
 
   return (
-    <section id="realisations" className="py-20 bg-gray-900 relative overflow-hidden">
+    <section id="realisations" className="py-20 scroll-mt-20 bg-gray-900 relative overflow-hidden">
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-yellow-500 to-transparent"></div>
       </div>

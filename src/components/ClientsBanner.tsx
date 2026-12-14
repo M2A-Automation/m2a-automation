@@ -1,35 +1,32 @@
-import React from 'react';
-
 const ClientsBanner = () => {
   const clients = [
     {
       name: 'McPhy Energy',
-      logo: '/McPhy Logo.png'
+      logo: '/mcphy-logo.png'
     },
     {
       name: 'Airbus',
-      logo: '/Airbus Logo.png',
-      isSpecial: true
+      logo: '/airbus-logo.png'
     },
     {
       name: 'Vinci',
-      logo: '/VINCI Logo.png'
+      logo: '/vinci-logo.png'
     },
     {
       name: 'Actemium',
-      logo: '/Actemium Logo.PNG'
+      logo: '/actemium-logo.png'
     },
     {
       name: 'Storengy',
-      logo: '/Storengy Logo.PNG'
+      logo: '/storengy-logo.png'
     },
     {
       name: 'Beumer Group',
-      logo: '/Beumer Group Logo.png'
+      logo: '/beumer-group-logo.png'
     },
     {
       name: 'Michelin',
-      logo: '/Michelin Logo.png'
+      logo: '/michelin-logo.png'
     }
   ];
 

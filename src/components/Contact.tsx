@@ -45,7 +45,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-black relative overflow-hidden">
+    <section id="contact" className="py-20 scroll-mt-20 bg-black relative overflow-hidden">
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0 bg-gradient-to-tr from-yellow-500/20 to-transparent"></div>
       </div>

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Clock, Award, Monitor, User } from 'lucide-react';
 
 const Differentiation = () => {
