@@ -81,7 +81,7 @@ export default function Hero() {
       {/* Logo + titre */}
       <div className="relative z-10 mb-10 flex flex-col items-center">
         <img
-          src="/Logo Initiales Nominatif Moderne Minimaliste Noir Coloré.png"
+          src="/logo-m2a.png"
           alt="M2A Automation Logo"
           className="w-36 md:w-48 mb-6 drop-shadow-[0_0_8px_rgba(250,204,21,0.8)] transition-transform duration-300 hover:scale-105 hover:drop-shadow-[0_0_15px_rgba(250,204,21,1)]"
         />

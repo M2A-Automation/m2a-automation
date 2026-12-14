@@ -9,7 +9,7 @@ const Footer = () => {
           <div>
             <div className="flex items-center space-x-2 mb-4 group transition-all duration-300">
               <img 
-                src="/Logo Initiales Nominatif Moderne Minimaliste Noir Coloré.png" 
+                src="/logo-m2a.png" 
                 alt="M2A Automation Logo" 
                 className="h-16 w-auto drop-shadow-[0_0_6px_rgba(234,179,8,0.6)] group-hover:scale-105 group-hover:drop-shadow-[0_0_10px_rgba(234,179,8,0.9)] transition-all duration-300" 
               />

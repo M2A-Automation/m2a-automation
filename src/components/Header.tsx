@@ -55,7 +55,7 @@ const Header = () => {
           {/* === LOGO + TITRE === */}
           <div className="flex items-center space-x-3">
             <img
-              src="/Logo Initiales Nominatif Moderne Minimaliste Noir Coloré.png"
+              src="/logo-m2a.png"
               alt="M2A Automation Logo"
               className="h-14 w-auto drop-shadow-[0_0_8px_rgba(250,204,21,0.8)] transition-transform duration-300 hover:scale-105 hover:drop-shadow-[0_0_15px_rgba(250,204,21,1)]"
               loading="lazy"
