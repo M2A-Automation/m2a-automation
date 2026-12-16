@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 
 const LINES = [
   "📦 Expertise automatisme industriel",
-  "🧠 Supervision & IA embarquée",
+  "🖥️ Supervision SCADA & vision industrielle",
   "🌐 Interfaces Homme-Machine modernes",
-  "🔒 Cybersécurité & réseaux industriels",
-  "⚙️ Optimisation & maintenance prédictive",
+  "🔗 Réseaux industriels & communication",
+  "⚙️ Mise en service & dépannage machines",
 ];
 
 export default function Terminal() {

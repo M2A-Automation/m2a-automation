@@ -4,10 +4,10 @@ import Terminal from '@/components/Terminal';
 
 const EXPECTED_LINES = [
   '📦 Expertise automatisme industriel',
-  '🧠 Supervision & IA embarquée',
+  '🖥️ Supervision SCADA & vision industrielle',
   '🌐 Interfaces Homme-Machine modernes',
-  '🔒 Cybersécurité & réseaux industriels',
-  '⚙️ Optimisation & maintenance prédictive',
+  '🔗 Réseaux industriels & communication',
+  '⚙️ Mise en service & dépannage machines',
 ];
 
 describe('Terminal', () => {

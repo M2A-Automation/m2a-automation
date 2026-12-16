@@ -100,7 +100,7 @@ export default function Hero() {
           M2A <span className="text-white">Automation</span>
         </h1>
         <p className="text-gray-300 mt-4 max-w-xl px-2">
-          Votre partenaire expert en automatisme industriel, supervision et cybersécurité.
+          Votre partenaire expert en automatisme industriel, supervision IHM/SCADA et mise en service.
         </p>
       </div>
 
