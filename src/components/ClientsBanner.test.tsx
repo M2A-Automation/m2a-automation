@@ -32,4 +32,14 @@ describe('ClientsBanner', () => {
     fireEvent.error(firstLogo);
     expect(firstLogo).toHaveAttribute('src', CLIENT_FALLBACK_LOGO);
   });
+
+  it("masque la seconde boucle de logos aux lecteurs d'écran via aria-hidden=\"true\"", () => {
+    const { container } = render(<ClientsBanner />);
+
+    const allImages = container.querySelectorAll('img');
+    expect(allImages).toHaveLength(clients.length * 2);
+
+    const hiddenLoopLogos = container.querySelectorAll('div[aria-hidden="true"] img');
+    expect(hiddenLoopLogos).toHaveLength(clients.length);
+  });
 });

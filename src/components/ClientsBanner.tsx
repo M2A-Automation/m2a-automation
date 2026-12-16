@@ -6,7 +6,7 @@ const BANNER_LOOPS = ['first', 'second'] as const;
 const ClientsBanner = () => {
   return (
     <section className="py-12 bg-gray-800 border-y border-gray-700 overflow-hidden">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center mb-8">
           <p className="text-gray-400 text-sm font-medium tracking-wider uppercase">
             Ils nous font confiance
@@ -20,7 +20,7 @@ const ClientsBanner = () => {
                 <div
                   key={`${loopKey}-${client.id}`}
                   aria-hidden={loopKey === 'second' ? true : undefined}
-                  className={`flex-shrink-0 mx-8 flex items-center justify-center h-20 w-48 group cursor-pointer ${
+                  className={`flex-shrink-0 mx-4 sm:mx-8 flex items-center justify-center h-20 w-36 sm:w-48 group cursor-pointer ${
                     client.hasLightBackground ? 'bg-white rounded-xl p-4' : ''
                   }`}
                 >
@@ -40,8 +40,14 @@ const ClientsBanner = () => {
           </div>
 
           {/* Gradients de fondu sur les côtés */}
-          <div className="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-gray-800 to-transparent z-10"></div>
-          <div className="absolute top-0 right-0 w-32 h-full bg-gradient-to-l from-gray-800 to-transparent z-10"></div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 w-12 sm:w-24 md:w-32 h-full bg-gradient-to-r from-gray-800 to-transparent z-10"
+          ></div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 right-0 w-12 sm:w-24 md:w-32 h-full bg-gradient-to-l from-gray-800 to-transparent z-10"
+          ></div>
         </div>
       </div>
     </section>

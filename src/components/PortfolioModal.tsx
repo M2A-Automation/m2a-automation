@@ -104,7 +104,7 @@ const PortfolioModal = ({ project, onClose, triggerElement }: PortfolioModalProp
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4 overflow-y-auto"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -122,14 +122,14 @@ const PortfolioModal = ({ project, onClose, triggerElement }: PortfolioModalProp
         className="relative w-full max-w-3xl bg-gray-900 border border-yellow-500/40 rounded-2xl shadow-2xl shadow-black/80 overflow-hidden max-h-[90vh] flex flex-col focus:outline-none"
       >
         {/* En-tête de la modale */}
-        <div className="flex items-center justify-between gap-4 px-6 py-5 border-b border-gray-800 bg-gray-950/60">
-          <div className="flex items-center gap-4 min-w-0">
+        <div className="flex items-start sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 sm:py-5 border-b border-gray-800 bg-gray-950/60">
+          <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
             <div className="w-11 h-11 bg-yellow-500 rounded-xl flex items-center justify-center flex-shrink-0">
               <ProjectIcon className="w-6 h-6 text-black" aria-hidden="true" />
             </div>
             <h3
               id="portfolio-modal-title"
-              className="text-xl md:text-2xl font-orbitron font-bold text-white truncate"
+              className="text-lg sm:text-xl md:text-2xl font-orbitron font-bold text-white break-words leading-snug"
             >
               {project.title}
             </h3>
@@ -140,14 +140,14 @@ const PortfolioModal = ({ project, onClose, triggerElement }: PortfolioModalProp
             type="button"
             onClick={onClose}
             aria-label="Fermer la fenêtre de détails"
-            className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500"
+            className="flex-shrink-0 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Contenu défilant */}
-        <div className="p-6 space-y-6 overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 overflow-y-auto">
           <div className="relative overflow-hidden rounded-xl border border-gray-800 bg-gray-950">
             <SafeImage
               src={project.image}
@@ -216,7 +216,7 @@ const PortfolioModal = ({ project, onClose, triggerElement }: PortfolioModalProp
         </div>
 
         {/* Pied de modale */}
-        <div className="flex justify-end px-6 py-4 border-t border-gray-800 bg-gray-950/60">
+        <div className="flex justify-end px-4 sm:px-6 py-4 border-t border-gray-800 bg-gray-950/60">
           <button
             type="button"
             onClick={onClose}
