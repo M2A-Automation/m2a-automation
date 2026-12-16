@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="title desc">
+  <title id="title">Machines spéciales automatisées</title>
+  <desc id="desc">Schéma technique illustrant une ligne automatisée avec automate programmable et interface IHM</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1f2937" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#fde047" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#334155" stroke-width="1" opacity="0.45" />
+    </pattern>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)" />
+  <rect width="800" height="480" fill="url(#grid)" />
+  <!-- Conveyor & stations -->
+  <rect x="70" y="310" width="660" height="28" rx="14" fill="#1e293b" stroke="#eab308" stroke-width="2.5" />
+  <circle cx="110" cy="324" r="8" fill="#eab308" />
+  <circle cx="250" cy="324" r="8" fill="#eab308" />
+  <circle cx="400" cy="324" r="8" fill="#eab308" />
+  <circle cx="550" cy="324" r="8" fill="#eab308" />
+  <circle cx="690" cy="324" r="8" fill="#eab308" />
+  <!-- Workpieces -->
+  <rect x="150" y="268" width="68" height="40" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+  <rect x="366" y="268" width="68" height="40" rx="6" fill="#334155" stroke="#eab308" stroke-width="2" />
+  <rect x="582" y="268" width="68" height="40" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+  <!-- Robotic gantry arm -->
+  <path d="M 280 90 L 520 90" stroke="#475569" stroke-width="14" stroke-linecap="round" />
+  <rect x="372" y="74" width="56" height="32" rx="6" fill="#eab308" />
+  <rect x="392" y="106" width="16" height="110" rx="4" fill="#cbd5e1" />
+  <path d="M 374 216 L 426 216 L 418 242 L 382 242 Z" fill="#eab308" />
+  <!-- PLC & HMI panel -->
+  <rect x="570" y="75" width="170" height="140" rx="12" fill="#0b1120" stroke="#eab308" stroke-width="2.5" />
+  <rect x="588" y="95" width="134" height="72" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+  <polyline points="598,148 622,126 644,136 672,110 710,118" fill="none" stroke="#eab308" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="600" cy="190" r="6" fill="#22c55e" />
+  <circle cx="622" cy="190" r="6" fill="#eab308" />
+  <rect x="646" y="184" width="76" height="12" rx="6" fill="#334155" />
+  <!-- Bus connections -->
+  <path d="M 570 150 L 428 150" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-dasharray="6 6" />
+  <text x="70" y="425" fill="#94a3b8" font-family="monospace" font-size="16" letter-spacing="2">PLC · TIA PORTAL · STEP 7 · WINCC</text>
+</svg>

@@ -1,99 +1,163 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import Contact from '@/components/Contact';
 
-function getFormFields() {
-  const nomInput = screen.getByPlaceholderText('Votre nom') as HTMLInputElement;
-  const societeInput = screen.getByPlaceholderText(
-    'Nom de votre société'
-  ) as HTMLInputElement;
-  const emailInput = screen.getByPlaceholderText(
-    'votre.email@entreprise.com'
-  ) as HTMLInputElement;
-  const messageInput = screen.getByPlaceholderText(
-    "Décrivez votre projet d'automatisation..."
-  ) as HTMLTextAreaElement;
-  const submitButton = screen.getByRole('button', { name: /envoyer la demande/i });
-  const form = submitButton.closest('form') as HTMLFormElement;
-
-  return { nomInput, societeInput, emailInput, messageInput, submitButton, form };
-}
-
 describe('Contact', () => {
-  beforeEach(() => {
-    vi.spyOn(window, 'alert').mockImplementation(() => {});
-    vi.spyOn(console, 'log').mockImplementation(() => {});
-  });
-
   afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
-  it('applique les contraintes de validation attendues sur tous les champs', () => {
-    render(<Contact />);
-    const { nomInput, societeInput, emailInput, messageInput } = getFormFields();
+  it("n'expose aucune coordonnée personnelle, mention de pays ou lien factice #", () => {
+    vi.stubEnv('VITE_WHATSAPP_URL', '');
+    const { container } = render(<Contact />);
 
-    expect(nomInput).toBeRequired();
-    expect(societeInput).toBeRequired();
-    expect(emailInput).toBeRequired();
-    expect(emailInput).toHaveAttribute('type', 'email');
-    expect(messageInput).toBeRequired();
+    expect(container.textContent).not.toMatch(/contact@m2a-automation\.com/i);
+    expect(container.textContent).not.toMatch(/\+216/);
+    expect(container.textContent).not.toMatch(/Tunis/i);
+    expect(container.textContent).not.toMatch(/Tunisie/i);
+
+    const links = container.querySelectorAll('a');
+    links.forEach((link) => {
+      const href = link.getAttribute('href') ?? '';
+      expect(href).not.toBe('#');
+      expect(href).not.toMatch(/^mailto:/i);
+      expect(href).not.toMatch(/^tel:/i);
+    });
   });
 
-  it('rejette un formulaire incomplet sans déclencher la soumission', async () => {
-    const user = userEvent.setup();
-    render(<Contact />);
-    const { nomInput, societeInput, submitButton, form } = getFormFields();
+  it("masque intégralement le bloc WhatsApp lorsque l'URL est absente ou invalide", () => {
+    vi.stubEnv('VITE_WHATSAPP_URL', '');
+    const { rerender } = render(<Contact />);
+    expect(screen.queryByText(/Contact WhatsApp/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Ouvrir WhatsApp/i })).not.toBeInTheDocument();
 
-    await user.type(nomInput, 'Alice Martin');
-
-    expect(societeInput.validity.valueMissing).toBe(true);
-    expect(form.checkValidity()).toBe(false);
-
-    await user.click(submitButton);
-
-    expect(window.alert).not.toHaveBeenCalled();
+    vi.stubEnv('VITE_WHATSAPP_URL', 'javascript:alert(1)');
+    rerender(<Contact />);
+    expect(screen.queryByText(/Contact WhatsApp/i)).not.toBeInTheDocument();
   });
 
-  it('rejette un email invalide sans déclencher la soumission', async () => {
-    const user = userEvent.setup();
+  it('affiche un lien externe sécurisé WhatsApp lorsque VITE_WHATSAPP_URL est valide', () => {
+    vi.stubEnv('VITE_WHATSAPP_URL', 'https://wa.me/message/M2A_ALIAS');
     render(<Contact />);
-    const { nomInput, societeInput, emailInput, messageInput, submitButton, form } =
-      getFormFields();
 
-    await user.type(nomInput, 'Alice Martin');
-    await user.type(societeInput, 'Industrie Alpha');
-    await user.type(emailInput, 'email-invalide');
-    await user.type(messageInput, 'Besoin d’un automate Siemens.');
-
-    expect(emailInput.validity.typeMismatch).toBe(true);
-    expect(emailInput.checkValidity()).toBe(false);
-    expect(form.checkValidity()).toBe(false);
-
-    await user.click(submitButton);
-
-    expect(window.alert).not.toHaveBeenCalled();
+    const whatsappLink = screen.getByRole('link', { name: /Ouvrir WhatsApp/i });
+    expect(whatsappLink).toHaveAttribute('href', 'https://wa.me/message/M2A_ALIAS');
+    expect(whatsappLink).toHaveAttribute('target', '_blank');
+    expect(whatsappLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('soumet un formulaire valide et affiche la confirmation via window.alert', async () => {
+  it('valide les champs requis et le format email avant tout envoi', async () => {
     const user = userEvent.setup();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', 'https://api.exemple/contact');
+
     render(<Contact />);
-    const { nomInput, societeInput, emailInput, messageInput, submitButton, form } =
-      getFormFields();
 
-    await user.type(nomInput, 'Alice Martin');
-    await user.type(societeInput, 'Industrie Alpha');
-    await user.type(emailInput, 'alice.martin@alpha-industrie.com');
-    await user.type(messageInput, 'Modernisation ligne SCADA.');
+    await user.click(screen.getByRole('button', { name: /Envoyer la demande/i }));
 
-    expect(form.checkValidity()).toBe(true);
+    expect(screen.getByText(/Veuillez renseigner votre nom/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Veuillez renseigner le nom de votre société/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Veuillez renseigner votre adresse email/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Veuillez décrire votre projet dans le message/i)
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Nom \*/i)).toHaveAttribute('aria-invalid', 'true');
+    expect(fetchMock).not.toHaveBeenCalled();
 
-    await user.click(submitButton);
+    await user.type(screen.getByLabelText(/^Nom \*/i), 'Sami');
+    await user.type(screen.getByLabelText(/^Société \*/i), 'Usine Alpha');
+    await user.type(screen.getByLabelText(/^Email \*/i), 'adresse-invalide');
+    await user.type(screen.getByLabelText(/^Message \*/i), 'Projet SCADA');
+    await user.click(screen.getByRole('button', { name: /Envoyer la demande/i }));
 
-    expect(window.alert).toHaveBeenCalledTimes(1);
-    expect(window.alert).toHaveBeenCalledWith(
-      'Merci pour votre message ! Nous vous recontacterons rapidement.'
+    expect(
+      screen.getByText(/Veuillez saisir une adresse email valide/i)
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Email \*/i)).toHaveAttribute('aria-invalid', 'true');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("affiche un état de chargement, confirme l'envoi et réinitialise le formulaire", async () => {
+    const user = userEvent.setup();
+    vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', 'https://api.exemple/contact');
+
+    let resolveFetch!: (value: Response) => void;
+    const pendingFetch = new Promise<Response>((resolve) => {
+      resolveFetch = resolve;
+    });
+    const fetchMock = vi.fn().mockReturnValue(pendingFetch);
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<Contact />);
+
+    const nomInput = screen.getByLabelText(/^Nom \*/i);
+    const societeInput = screen.getByLabelText(/^Société \*/i);
+    const emailInput = screen.getByLabelText(/^Email \*/i);
+    const messageInput = screen.getByLabelText(/^Message \*/i);
+
+    await user.type(nomInput, 'Leila');
+    await user.type(societeInput, 'Atelier Industriel');
+    await user.type(emailInput, 'leila@atelier.exemple');
+    await user.type(messageInput, 'Automatisation presse hydraulique');
+
+    await user.click(screen.getByRole('button', { name: /Envoyer la demande/i }));
+
+    const loadingButton = screen.getByRole('button', { name: /Envoi en cours/i });
+    expect(loadingButton).toBeDisabled();
+    expect(loadingButton).toHaveAttribute('aria-busy', 'true');
+
+    resolveFetch(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent(
+        /Votre demande de devis a bien été envoyée/i
+      );
+    });
+
+    expect(nomInput).toHaveValue('');
+    expect(societeInput).toHaveValue('');
+    expect(emailInput).toHaveValue('');
+    expect(messageInput).toHaveValue('');
+  });
+
+  it("affiche une erreur explicite sans effacer les saisies en cas d'échec", async () => {
+    const user = userEvent.setup();
+    vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', 'https://api.exemple/contact');
+
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response('Service Unavailable', { status: 503 })
     );
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<Contact />);
+
+    const nomInput = screen.getByLabelText(/^Nom \*/i);
+    const societeInput = screen.getByLabelText(/^Société \*/i);
+    const emailInput = screen.getByLabelText(/^Email \*/i);
+    const messageInput = screen.getByLabelText(/^Message \*/i);
+
+    await user.type(nomInput, 'Karim');
+    await user.type(societeInput, 'Industrie Beta');
+    await user.type(emailInput, 'karim@beta.exemple');
+    await user.type(messageInput, 'Migration automate');
+
+    await user.click(screen.getByRole('button', { name: /Envoyer la demande/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(/statut 503/i);
+    });
+
+    expect(nomInput).toHaveValue('Karim');
+    expect(societeInput).toHaveValue('Industrie Beta');
+    expect(emailInput).toHaveValue('karim@beta.exemple');
+    expect(messageInput).toHaveValue('Migration automate');
   });
 });

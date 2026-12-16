@@ -16,9 +16,12 @@ describe('App', () => {
       screen.getByText(/Des solutions complètes d'automatisation industrielle/i)
     ).toBeInTheDocument();
     expect(screen.getByText(/Machines spéciales automatisées/i)).toBeInTheDocument();
-    expect(screen.getByText(/Demande de devis/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Demande de devis/i })
+    ).toBeInTheDocument();
+    const currentYear = new Date().getFullYear();
     expect(screen.getByRole('contentinfo')).toHaveTextContent(
-      /© 2024 M2A Automation\. Tous droits réservés\./i
+      new RegExp(`© ${currentYear} M2A Automation\\. Tous droits réservés\\.`, 'i')
     );
   });
 
