@@ -108,7 +108,7 @@ export default function Hero() {
       <Terminal />
 
       {/* Boutons navigation */}
-      <div className="relative z-10 flex flex-col sm:flex-row gap-4 sm:gap-6 mt-8 sm:mt-10 w-full max-w-sm justify-center">
+      <div className="relative z-10 flex flex-col sm:flex-row gap-4 sm:gap-6 w-full max-w-sm justify-center">
         <button
           onClick={() => scrollToSection("realisations")}
           className="bg-yellow-400 text-black font-bold py-3 px-8 rounded-full shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-300 focus:ring-offset-2 focus:ring-offset-black"

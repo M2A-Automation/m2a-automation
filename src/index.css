@@ -59,6 +59,32 @@
   .animate-scroll:hover {
     animation-play-state: paused;
   }
+
+  .animate-terminal-line {
+    animation: terminal-fade-in 0.3s ease-out both;
+  }
+
+  .animate-terminal-progress {
+    animation: terminal-progress 3.5s ease-out both;
+  }
+}
+
+@keyframes terminal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes terminal-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
 }
 
 @keyframes scroll {
@@ -80,6 +106,11 @@
   }
 
   .animate-pulse {
+    animation: none;
+  }
+
+  .animate-terminal-line,
+  .animate-terminal-progress {
     animation: none;
   }
 }
