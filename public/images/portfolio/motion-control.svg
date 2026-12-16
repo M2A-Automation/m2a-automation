@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="title desc">
+  <title id="title">Motion Control et Variateurs</title>
+  <desc id="desc">Schéma technique de synchronisation multi-axes et courbes de commande de variateurs industriels</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#334155" stroke-width="1" opacity="0.45" />
+    </pattern>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)" />
+  <rect width="800" height="480" fill="url(#grid)" />
+  <!-- Motion curve panel -->
+  <rect x="70" y="75" width="430" height="260" rx="14" fill="#0b1120" stroke="#475569" stroke-width="2" />
+  <line x1="95" y1="210" x2="475" y2="210" stroke="#334155" stroke-width="1.5" />
+  <path d="M 95 210 C 145 100, 215 100, 275 210 C 335 320, 405 320, 475 210" fill="none" stroke="#eab308" stroke-width="4" stroke-linecap="round" />
+  <path d="M 95 270 L 165 145 L 345 145 L 435 270 L 475 270" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4" />
+  <!-- Servo drives -->
+  <rect x="535" y="75" width="90" height="260" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="2" />
+  <rect x="645" y="75" width="90" height="260" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+  <rect x="553" y="98" width="54" height="40" rx="4" fill="#0f172a" stroke="#eab308" stroke-width="1.5" />
+  <rect x="663" y="98" width="54" height="40" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+  <circle cx="580" cy="240" r="24" fill="none" stroke="#eab308" stroke-width="3" />
+  <circle cx="580" cy="240" r="8" fill="#eab308" />
+  <circle cx="690" cy="240" r="24" fill="none" stroke="#cbd5e1" stroke-width="3" />
+  <circle cx="690" cy="240" r="8" fill="#cbd5e1" />
+  <text x="70" y="425" fill="#94a3b8" font-family="monospace" font-size="16" letter-spacing="2">SIMOTION SCOUT · ALTIVAR · POWERFLEX</text>
+</svg>
