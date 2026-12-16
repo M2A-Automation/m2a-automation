@@ -27,13 +27,13 @@ const Portfolio = () => {
         <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-yellow-500 to-transparent"></div>
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-orbitron font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-orbitron font-bold text-white mb-6">
             Nos <span className="text-yellow-500">Réalisations</span>
           </h2>
           <div className="h-1 w-24 bg-gradient-to-r from-yellow-500 to-yellow-300 mx-auto mb-6"></div>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto">
             Découvrez quelques-unes de nos réalisations marquantes dans l'automatisation industrielle
           </p>
         </div>

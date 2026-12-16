@@ -78,4 +78,22 @@ describe('Footer', () => {
     expect(liLink).toHaveAttribute('target', '_blank');
     expect(liLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
+
+  it('utilise des titres de niveau <h2> pour ses colonnes et des attributs accessibles sur les liens sociaux', () => {
+    vi.stubEnv('VITE_FACEBOOK_URL', 'https://www.facebook.com/m2a-exemple');
+    vi.stubEnv('VITE_LINKEDIN_URL', 'https://www.linkedin.com/company/m2a-exemple');
+
+    render(<Footer />);
+
+    const columnHeadings = screen.getAllByRole('heading', { level: 2 });
+    expect(columnHeadings).toHaveLength(2);
+    expect(columnHeadings[0]).toHaveTextContent('Nos Services');
+    expect(columnHeadings[1]).toHaveTextContent('Contact');
+    expect(screen.queryByRole('heading', { level: 4 })).not.toBeInTheDocument();
+
+    const fbLink = screen.getByRole('link', { name: 'Facebook M2A Automation' });
+    const liLink = screen.getByRole('link', { name: 'LinkedIn M2A Automation' });
+    expect(fbLink.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(liLink.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  });
 });

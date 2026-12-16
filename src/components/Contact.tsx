@@ -155,13 +155,13 @@ const Contact = () => {
         <div className="absolute inset-0 bg-gradient-to-tr from-yellow-500/20 to-transparent"></div>
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-orbitron font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-orbitron font-bold text-white mb-6">
             Contactez <span className="text-yellow-500">M2A Automation</span>
           </h2>
           <div className="h-1 w-24 bg-gradient-to-r from-yellow-500 to-yellow-300 mx-auto mb-6"></div>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto">
             15 ans d&apos;expérience à votre service. Parlons de votre projet d&apos;automatisation !
           </p>
         </div>
@@ -196,19 +196,19 @@ const Contact = () => {
 
             {/* WhatsApp conditionnel */}
             {whatsappUrl && (
-              <div className="bg-gradient-to-br from-green-600 to-green-500 rounded-2xl p-6 text-white">
+              <div className="bg-gradient-to-br from-green-800 to-green-700 rounded-2xl p-6 text-white">
                 <div className="flex items-center space-x-4">
                   <MessageSquare className="w-8 h-8 flex-shrink-0" aria-hidden="true" />
                   <div>
                     <h4 className="font-bold text-lg">Contact WhatsApp</h4>
-                    <p className="opacity-90">Prise de contact immédiate</p>
+                    <p className="text-green-50">Prise de contact immédiate</p>
                   </div>
                 </div>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center bg-white text-green-700 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-green-600"
+                  className="mt-4 inline-flex items-center justify-center bg-white text-green-800 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-green-800"
                 >
                   Ouvrir WhatsApp
                 </a>
@@ -217,7 +217,7 @@ const Contact = () => {
           </div>
 
           {/* Formulaire */}
-          <div className="bg-gray-900 border border-gray-700 rounded-2xl p-8">
+          <div className="bg-gray-900 border border-gray-700 rounded-2xl p-6 sm:p-8">
             <h3 className="text-2xl font-orbitron font-bold text-white mb-6">
               Demande de devis
             </h3>
@@ -390,7 +390,7 @@ const Contact = () => {
                 type="submit"
                 disabled={isSubmitting}
                 aria-busy={isSubmitting}
-                className="w-full bg-gradient-to-r from-yellow-500 to-yellow-400 text-black px-8 py-4 rounded-lg font-bold text-lg transition-all duration-300 hover:from-yellow-400 hover:to-yellow-300 hover:shadow-lg hover:shadow-yellow-500/25 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                className="w-full bg-gradient-to-r from-yellow-500 to-yellow-400 text-black px-8 py-4 rounded-lg font-bold text-lg transition-all duration-300 hover:from-yellow-400 hover:to-yellow-300 hover:shadow-lg hover:shadow-yellow-500/25 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 focus:ring-offset-gray-900"
               >
                 {isSubmitting ? (
                   <>

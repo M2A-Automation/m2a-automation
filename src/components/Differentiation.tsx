@@ -7,9 +7,9 @@ const Differentiation = () => {
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-yellow-500 to-transparent"></div>
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-orbitron font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-orbitron font-bold text-white mb-6">
             Pourquoi choisir <span className="text-yellow-500">M2A Automation</span> ?
           </h2>
           <div className="h-1 w-24 bg-gradient-to-r from-yellow-500 to-yellow-300 mx-auto"></div>
@@ -19,7 +19,7 @@ const Differentiation = () => {
           {differentiationItems.map((advantage) => (
             <div
               key={advantage.id}
-              className="group bg-gray-900 border border-gray-700 rounded-xl p-8 text-center transition-all duration-500 hover:border-yellow-500 hover:bg-gray-800 hover:shadow-xl hover:shadow-yellow-500/10 hover:-translate-y-2"
+              className="group bg-gray-900 border border-gray-700 rounded-xl p-6 sm:p-8 text-center transition-all duration-500 hover:border-yellow-500 hover:bg-gray-800 hover:shadow-xl hover:shadow-yellow-500/10 hover:-translate-y-2"
             >
               <div className="w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-400 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                 <advantage.icon className="w-8 h-8 text-black" aria-hidden="true" />

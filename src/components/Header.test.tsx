@@ -59,6 +59,8 @@ describe('Header', () => {
     const navs = container.querySelectorAll('nav');
 
     expect(navs).toHaveLength(2);
+    expect(navs[0]).toHaveAttribute('aria-label', 'Navigation principale');
+    expect(navs[1]).toHaveAttribute('aria-label', 'Navigation mobile');
 
     const desktopNav = within(navs[0] as HTMLElement);
     const mobileNav = within(navs[1] as HTMLElement);
@@ -151,6 +153,76 @@ describe('Header', () => {
         'aria-expanded',
         'false'
       );
+    }
+  });
+
+  it("gère l'accessibilité clavier du menu mobile (tabIndex, focus initial, Échap et retour du focus)", async () => {
+    const user = userEvent.setup();
+    const { container } = renderHeaderWithSections();
+
+    const toggleButton = screen.getByRole('button', { name: 'Ouvrir le menu' });
+    const mobileNav = within(container.querySelectorAll('nav')[1] as HTMLElement);
+    const mobileButtons = SECTIONS.map((section) =>
+      mobileNav.getByRole('button', { name: `Aller à la section ${section.label}` })
+    );
+
+    for (const button of mobileButtons) {
+      expect(button).toHaveAttribute('tabindex', '-1');
+    }
+
+    toggleButton.focus();
+    await user.tab();
+    for (const button of mobileButtons) {
+      expect(button).not.toHaveFocus();
+    }
+
+    await user.click(toggleButton);
+
+    expect(mobileButtons[0]).toHaveFocus();
+    for (const button of mobileButtons) {
+      expect(button).toHaveAttribute('tabindex', '0');
+    }
+
+    await user.tab();
+    expect(mobileButtons[1]).toHaveFocus();
+
+    await user.keyboard('{Escape}');
+
+    const reopenedToggleButton = screen.getByRole('button', { name: 'Ouvrir le menu' });
+    expect(reopenedToggleButton).toHaveAttribute('aria-expanded', 'false');
+    expect(reopenedToggleButton).toHaveFocus();
+
+    for (const button of mobileButtons) {
+      expect(button).toHaveAttribute('tabindex', '-1');
+    }
+  });
+
+  it('respecte prefers-reduced-motion lors du défilement vers une section', async () => {
+    const user = userEvent.setup();
+    const scrollToSpy = vi.spyOn(window, 'scrollTo');
+    const matchMediaSpy = vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      const { container } = renderHeaderWithSections();
+      const desktopNav = within(container.querySelectorAll('nav')[0] as HTMLElement);
+
+      await user.click(desktopNav.getByRole('button', { name: 'Aller à la section Services' }));
+
+      expect(scrollToSpy).toHaveBeenLastCalledWith({
+        top: 500 - 80,
+        behavior: 'auto',
+      });
+    } finally {
+      matchMediaSpy.mockRestore();
     }
   });
 });
