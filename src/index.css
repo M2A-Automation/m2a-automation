@@ -65,7 +65,7 @@
   }
 
   .animate-terminal-progress {
-    animation: terminal-progress 3.5s ease-out both;
+    animation: terminal-progress 6s linear both;
   }
 }
 
