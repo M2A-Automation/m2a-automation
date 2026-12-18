@@ -185,8 +185,11 @@ const PortfolioModal = ({ project, onClose, triggerElement }: PortfolioModalProp
               <h4>Bénéfices</h4>
             </div>
             <ul className="space-y-2">
-              {project.benefits.map((benefit, index) => (
-                <li key={index} className="flex items-start gap-3 text-gray-300 text-sm">
+              {project.benefits.map((benefit) => (
+                <li
+                  key={`${project.id}-${benefit}`}
+                  className="flex items-start gap-3 text-gray-300 text-sm"
+                >
                   <span
                     className="w-2 h-2 bg-yellow-500 rounded-full mt-2 flex-shrink-0"
                     aria-hidden="true"

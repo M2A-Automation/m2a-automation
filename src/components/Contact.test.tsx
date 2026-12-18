@@ -160,4 +160,15 @@ describe('Contact', () => {
     expect(emailInput).toHaveValue('karim@beta.exemple');
     expect(messageInput).toHaveValue('Migration automate');
   });
+
+  it("déclare les attributs autocomplete d'identité sur les champs nom, société et email", () => {
+    render(<Contact />);
+
+    expect(screen.getByLabelText(/^Nom \*/i)).toHaveAttribute('autocomplete', 'name');
+    expect(screen.getByLabelText(/^Société \*/i)).toHaveAttribute(
+      'autocomplete',
+      'organization'
+    );
+    expect(screen.getByLabelText(/^Email \*/i)).toHaveAttribute('autocomplete', 'email');
+  });
 });

@@ -20,7 +20,7 @@ const ClientsBanner = () => {
                 <div
                   key={`${loopKey}-${client.id}`}
                   aria-hidden={loopKey === 'second' ? true : undefined}
-                  className={`flex-shrink-0 mx-4 sm:mx-8 flex items-center justify-center h-20 w-36 sm:w-48 group cursor-pointer ${
+                  className={`flex-shrink-0 mx-4 sm:mx-8 flex items-center justify-center h-20 w-36 sm:w-48 group ${
                     client.hasLightBackground ? 'bg-white rounded-xl p-4' : ''
                   }`}
                 >

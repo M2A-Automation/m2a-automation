@@ -225,4 +225,45 @@ describe('Header', () => {
       matchMediaSpy.mockRestore();
     }
   });
+
+  it("synchronise l'état de défilement initial avec un écouteur passif et isole backdrop-blur-md hors de <header>", () => {
+    Object.defineProperty(window, 'scrollY', {
+      configurable: true,
+      writable: true,
+      value: 120,
+    });
+
+    const addEventListenerSpy = vi.spyOn(window, 'addEventListener');
+    try {
+      const { container } = renderHeaderWithSections();
+
+      const header = screen.getByRole('banner');
+      expect(header).not.toHaveClass(
+        'backdrop-blur-md',
+        'transition-all',
+        'animate__animated',
+        'animate__fadeInDown'
+      );
+
+      const innerBar = header.firstElementChild as HTMLElement;
+      expect(innerBar).toHaveClass('bg-gray-900/95', 'backdrop-blur-md');
+
+      expect(addEventListenerSpy).toHaveBeenCalledWith('scroll', expect.any(Function), {
+        passive: true,
+      });
+
+      const headerLogo = within(header).getByRole('img', { name: 'M2A Automation Logo' });
+      expect(headerLogo).not.toHaveAttribute('loading', 'lazy');
+
+      const mobileNav = within(container.querySelectorAll('nav')[1] as HTMLElement);
+      for (const section of SECTIONS) {
+        const mobileButton = mobileNav.getByRole('button', {
+          name: `Aller à la section ${section.label}`,
+        });
+        expect(mobileButton).not.toHaveClass('animate__animated', 'animate__fadeInLeft');
+      }
+    } finally {
+      addEventListenerSpy.mockRestore();
+    }
+  });
 });

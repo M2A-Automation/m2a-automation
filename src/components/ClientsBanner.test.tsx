@@ -42,4 +42,10 @@ describe('ClientsBanner', () => {
     const hiddenLoopLogos = container.querySelectorAll('div[aria-hidden="true"] img');
     expect(hiddenLoopLogos).toHaveLength(clients.length);
   });
+
+  it("n'applique pas de curseur cliquable sur les cartes de logos non interactives", () => {
+    const { container } = render(<ClientsBanner />);
+
+    expect(container.querySelectorAll('.cursor-pointer')).toHaveLength(0);
+  });
 });

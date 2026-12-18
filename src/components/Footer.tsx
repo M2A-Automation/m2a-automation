@@ -23,6 +23,8 @@ const Footer = () => {
               <img
                 src="/logo-m2a.png"
                 alt="M2A Automation Logo"
+                loading="lazy"
+                decoding="async"
                 className="h-16 w-auto drop-shadow-[0_0_6px_rgba(234,179,8,0.6)] group-hover:scale-105 group-hover:drop-shadow-[0_0_10px_rgba(234,179,8,0.9)] transition-all duration-300"
               />
               <div className="ml-2">
