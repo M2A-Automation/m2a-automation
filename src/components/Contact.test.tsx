@@ -3,6 +3,20 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Contact from '@/components/Contact';
 
+async function fillValidContactForm(user: ReturnType<typeof userEvent.setup>) {
+  const nomInput = screen.getByLabelText(/^Nom \*/i);
+  const societeInput = screen.getByLabelText(/^Société \*/i);
+  const emailInput = screen.getByLabelText(/^Email \*/i);
+  const messageInput = screen.getByLabelText(/^Message \*/i);
+
+  await user.type(nomInput, 'Nadia');
+  await user.type(societeInput, 'Mécatronique Gamma');
+  await user.type(emailInput, 'nadia@gamma.exemple');
+  await user.type(messageInput, 'Rétrofit armoire électrique');
+
+  return { nomInput, societeInput, emailInput, messageInput };
+}
+
 describe('Contact', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -170,5 +184,112 @@ describe('Contact', () => {
       'organization'
     );
     expect(screen.getByLabelText(/^Email \*/i)).toHaveAttribute('autocomplete', 'email');
+  });
+
+  it('affiche une erreur NETWORK_ERROR en cas de rejet fetch tout en conservant les saisies', async () => {
+    const user = userEvent.setup();
+    vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', 'https://api.exemple/contact');
+    const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<Contact />);
+
+    const { nomInput, societeInput, emailInput, messageInput } =
+      await fillValidContactForm(user);
+
+    await user.click(screen.getByRole('button', { name: /Envoyer la demande/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        /Impossible de contacter le service d'envoi\. Vérifiez votre connexion et réessayez\./i
+      );
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(nomInput).toHaveValue('Nadia');
+    expect(societeInput).toHaveValue('Mécatronique Gamma');
+    expect(emailInput).toHaveValue('nadia@gamma.exemple');
+    expect(messageInput).toHaveValue('Rétrofit armoire électrique');
+    expect(
+      screen.getByRole('button', { name: /Envoyer la demande/i })
+    ).not.toBeDisabled();
+  });
+
+  it.each([
+    { label: 'vide', endpoint: '' },
+    { label: 'invalide', endpoint: 'javascript:alert(1)' },
+  ])(
+    "affiche une erreur ENDPOINT_NOT_CONFIGURED lorsque VITE_CONTACT_FORM_ENDPOINT est $label et conserve les saisies",
+    async ({ endpoint }) => {
+      const user = userEvent.setup();
+      vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', endpoint);
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+
+      render(<Contact />);
+
+      const { nomInput, societeInput, emailInput, messageInput } =
+        await fillValidContactForm(user);
+
+      await user.click(screen.getByRole('button', { name: /Envoyer la demande/i }));
+
+      await waitFor(() => {
+        expect(screen.getByRole('alert')).toHaveTextContent(
+          /Le service d'envoi du formulaire n'est pas configuré\./i
+        );
+      });
+
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(nomInput).toHaveValue('Nadia');
+      expect(societeInput).toHaveValue('Mécatronique Gamma');
+      expect(emailInput).toHaveValue('nadia@gamma.exemple');
+      expect(messageInput).toHaveValue('Rétrofit armoire électrique');
+    }
+  );
+
+  it("efface uniquement l'erreur et aria-invalid du champ modifié par l'utilisateur", async () => {
+    const user = userEvent.setup();
+    render(<Contact />);
+
+    await user.click(screen.getByRole('button', { name: /Envoyer la demande/i }));
+
+    const nomInput = screen.getByLabelText(/^Nom \*/i);
+    const societeInput = screen.getByLabelText(/^Société \*/i);
+    const emailInput = screen.getByLabelText(/^Email \*/i);
+    const messageInput = screen.getByLabelText(/^Message \*/i);
+
+    expect(nomInput).toHaveAttribute('aria-invalid', 'true');
+    expect(societeInput).toHaveAttribute('aria-invalid', 'true');
+    expect(emailInput).toHaveAttribute('aria-invalid', 'true');
+    expect(messageInput).toHaveAttribute('aria-invalid', 'true');
+
+    await user.type(nomInput, 'Sami');
+
+    expect(nomInput).toHaveAttribute('aria-invalid', 'false');
+    expect(nomInput).not.toHaveAttribute('aria-describedby');
+    expect(screen.queryByText(/Veuillez renseigner votre nom/i)).not.toBeInTheDocument();
+
+    expect(societeInput).toHaveAttribute('aria-invalid', 'true');
+    expect(
+      screen.getByText(/Veuillez renseigner le nom de votre société/i)
+    ).toBeInTheDocument();
+    expect(emailInput).toHaveAttribute('aria-invalid', 'true');
+    expect(
+      screen.getByText(/Veuillez renseigner votre adresse email/i)
+    ).toBeInTheDocument();
+    expect(messageInput).toHaveAttribute('aria-invalid', 'true');
+    expect(
+      screen.getByText(/Veuillez décrire votre projet dans le message/i)
+    ).toBeInTheDocument();
+
+    await user.type(emailInput, 'sami@exemple.fr');
+
+    expect(emailInput).toHaveAttribute('aria-invalid', 'false');
+    expect(emailInput).not.toHaveAttribute('aria-describedby');
+    expect(
+      screen.queryByText(/Veuillez renseigner votre adresse email/i)
+    ).not.toBeInTheDocument();
+    expect(societeInput).toHaveAttribute('aria-invalid', 'true');
+    expect(messageInput).toHaveAttribute('aria-invalid', 'true');
   });
 });
