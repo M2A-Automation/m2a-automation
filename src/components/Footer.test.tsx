@@ -96,4 +96,13 @@ describe('Footer', () => {
     expect(fbLink.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
     expect(liLink.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   });
+
+  it('charge le logo du pied de page en différé de façon cohérente', () => {
+    render(<Footer />);
+
+    const logo = screen.getByRole('img', { name: 'M2A Automation Logo' });
+    expect(logo).toHaveAttribute('src', '/logo-m2a.png');
+    expect(logo).toHaveAttribute('loading', 'lazy');
+    expect(logo).toHaveAttribute('decoding', 'async');
+  });
 });

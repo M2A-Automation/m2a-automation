@@ -235,6 +235,7 @@ const Contact = () => {
                     id="contact-nom"
                     type="text"
                     name="nom"
+                    autoComplete="name"
                     value={formData.nom}
                     onChange={handleChange}
                     required
@@ -266,6 +267,7 @@ const Contact = () => {
                     id="contact-societe"
                     type="text"
                     name="societe"
+                    autoComplete="organization"
                     value={formData.societe}
                     onChange={handleChange}
                     required
@@ -304,6 +306,7 @@ const Contact = () => {
                   id="contact-email"
                   type="email"
                   name="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -394,7 +397,10 @@ const Contact = () => {
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+                    <Loader2
+                      className="w-5 h-5 animate-spin motion-reduce:animate-none"
+                      aria-hidden="true"
+                    />
                     <span>Envoi en cours...</span>
                   </>
                 ) : (

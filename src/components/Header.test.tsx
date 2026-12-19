@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import Header from '@/components/Header';
@@ -224,5 +224,123 @@ describe('Header', () => {
     } finally {
       matchMediaSpy.mockRestore();
     }
+  });
+
+  it("synchronise l'état de défilement initial avec un écouteur passif et isole backdrop-blur-md hors de <header>", () => {
+    Object.defineProperty(window, 'scrollY', {
+      configurable: true,
+      writable: true,
+      value: 120,
+    });
+
+    const addEventListenerSpy = vi.spyOn(window, 'addEventListener');
+    try {
+      const { container } = renderHeaderWithSections();
+
+      const header = screen.getByRole('banner');
+      expect(header).not.toHaveClass(
+        'backdrop-blur-md',
+        'transition-all',
+        'animate__animated',
+        'animate__fadeInDown'
+      );
+
+      const innerBar = header.firstElementChild as HTMLElement;
+      expect(innerBar).toHaveClass('bg-gray-900/95', 'backdrop-blur-md');
+
+      expect(addEventListenerSpy).toHaveBeenCalledWith('scroll', expect.any(Function), {
+        passive: true,
+      });
+
+      const headerLogo = within(header).getByRole('img', { name: 'M2A Automation Logo' });
+      expect(headerLogo).not.toHaveAttribute('loading', 'lazy');
+
+      const mobileNav = within(container.querySelectorAll('nav')[1] as HTMLElement);
+      for (const section of SECTIONS) {
+        const mobileButton = mobileNav.getByRole('button', {
+          name: `Aller à la section ${section.label}`,
+        });
+        expect(mobileButton).not.toHaveClass('animate__animated', 'animate__fadeInLeft');
+      }
+    } finally {
+      addEventListenerSpy.mockRestore();
+    }
+  });
+
+  it('ouvre et ferme le menu mobile et son overlay lorsque window.scrollY > 50 au montage puis après un événement scroll', async () => {
+    const user = userEvent.setup();
+
+    const verifyScrolledHeaderAndMobileOverlay = async (container: HTMLElement) => {
+      const header = screen.getByRole('banner');
+      const innerBar = header.firstElementChild as HTMLElement;
+      const mobileNavigation = container.querySelector('#mobile-navigation') as HTMLElement;
+      const headerLogo = within(header).getByRole('img', { name: 'M2A Automation Logo' });
+
+      expect(header).not.toHaveClass('animate__animated', 'animate__fadeInDown', 'backdrop-blur-md');
+      expect(innerBar).toHaveClass('bg-gray-900/95', 'backdrop-blur-md');
+      expect(headerLogo).not.toHaveAttribute('loading', 'lazy');
+
+      await user.click(screen.getByRole('button', { name: 'Ouvrir le menu' }));
+
+      expect(screen.getByRole('button', { name: 'Fermer le menu' })).toHaveAttribute(
+        'aria-expanded',
+        'true'
+      );
+      expect(mobileNavigation).toHaveClass('opacity-100', 'translate-y-0');
+      expect(mobileNavigation).not.toHaveClass('pointer-events-none');
+
+      const overlay = container.querySelector('div[aria-hidden="true"]');
+      expect(overlay).toBeInTheDocument();
+
+      await user.click(overlay as HTMLElement);
+
+      expect(screen.getByRole('button', { name: 'Ouvrir le menu' })).toHaveAttribute(
+        'aria-expanded',
+        'false'
+      );
+      expect(container.querySelector('div[aria-hidden="true"]')).not.toBeInTheDocument();
+      expect(mobileNavigation).toHaveClass('opacity-0', '-translate-y-4', 'pointer-events-none');
+
+      await user.click(screen.getByRole('button', { name: 'Ouvrir le menu' }));
+      expect(container.querySelector('div[aria-hidden="true"]')).toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: 'Fermer le menu' }));
+      expect(screen.getByRole('button', { name: 'Ouvrir le menu' })).toHaveAttribute(
+        'aria-expanded',
+        'false'
+      );
+      expect(container.querySelector('div[aria-hidden="true"]')).not.toBeInTheDocument();
+    };
+
+    // Cas 1 : page déjà défilée au montage (window.scrollY > 50)
+    Object.defineProperty(window, 'scrollY', {
+      configurable: true,
+      writable: true,
+      value: 120,
+    });
+    const mountedScrolled = renderHeaderWithSections();
+    await verifyScrolledHeaderAndMobileOverlay(mountedScrolled.container);
+    mountedScrolled.unmount();
+
+    // Cas 2 : montage en haut de page puis défilement dynamique au-delà de 50px
+    Object.defineProperty(window, 'scrollY', {
+      configurable: true,
+      writable: true,
+      value: 0,
+    });
+    const dynamicScrolled = renderHeaderWithSections();
+    const dynamicHeader = screen.getByRole('banner');
+    const dynamicInnerBar = dynamicHeader.firstElementChild as HTMLElement;
+    expect(dynamicInnerBar).toHaveClass('bg-transparent');
+    expect(dynamicInnerBar).not.toHaveClass('bg-gray-900/95', 'backdrop-blur-md');
+
+    Object.defineProperty(window, 'scrollY', {
+      configurable: true,
+      writable: true,
+      value: 150,
+    });
+    fireEvent.scroll(window);
+
+    await verifyScrolledHeaderAndMobileOverlay(dynamicScrolled.container);
   });
 });
