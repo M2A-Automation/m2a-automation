@@ -1,0 +1,16 @@
+{
+  "name": "M2A Automation",
+  "short_name": "M2A",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "/logo-m2a.png",
+      "sizes": "500x500",
+      "type": "image/png"
+    }
+  ]
+}
