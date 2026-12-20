@@ -157,4 +157,87 @@ describe('Portfolio et PortfolioModal', () => {
     fireEvent.error(firstImage);
     expect(firstImage).toHaveAttribute('src', PORTFOLIO_FALLBACK_IMAGE);
   });
+
+  it('affiche les filtres par technologie dérivés de portfolioProjects avec « Tous » actif par défaut', () => {
+    render(<Portfolio />);
+
+    const filterGroup = screen.getByRole('group', {
+      name: 'Filtrer les réalisations par technologie',
+    });
+    const uniqueTechnologies = Array.from(
+      new Set(portfolioProjects.flatMap((project) => project.technologies))
+    );
+    const filterButtons = within(filterGroup).getAllByRole('button');
+
+    expect(filterButtons).toHaveLength(uniqueTechnologies.length + 1);
+
+    const allButton = within(filterGroup).getByRole('button', { name: 'Tous' });
+    expect(allButton).toHaveAttribute('aria-pressed', 'true');
+
+    for (const technology of uniqueTechnologies) {
+      const techButton = within(filterGroup).getByRole('button', { name: technology });
+      expect(techButton).toHaveAttribute('aria-pressed', 'false');
+    }
+  });
+
+  it('filtre la grille au clic sur une technologie et réaffiche tout via « Tous »', async () => {
+    const user = userEvent.setup();
+    render(<Portfolio />);
+
+    const filterGroup = screen.getByRole('group', {
+      name: 'Filtrer les réalisations par technologie',
+    });
+    const targetProject = portfolioProjects[1];
+    const targetTechnology = targetProject.technologies[0];
+    const expectedProjects = portfolioProjects.filter((project) =>
+      project.technologies.includes(targetTechnology)
+    );
+
+    const techButton = within(filterGroup).getByRole('button', { name: targetTechnology });
+    const allButton = within(filterGroup).getByRole('button', { name: 'Tous' });
+
+    await user.click(techButton);
+
+    expect(techButton).toHaveAttribute('aria-pressed', 'true');
+    expect(allButton).toHaveAttribute('aria-pressed', 'false');
+
+    const visibleTitles = screen
+      .getAllByRole('heading', { level: 3 })
+      .map((heading) => heading.textContent);
+    expect(visibleTitles).toEqual(expectedProjects.map((project) => project.title));
+
+    await user.click(allButton);
+
+    expect(allButton).toHaveAttribute('aria-pressed', 'true');
+    expect(techButton).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(portfolioProjects.length);
+  });
+
+  it('permet d’ouvrir et de fermer la modale de détail pendant qu’un filtre est actif', async () => {
+    const user = userEvent.setup();
+    render(<Portfolio />);
+
+    const filterGroup = screen.getByRole('group', {
+      name: 'Filtrer les réalisations par technologie',
+    });
+    const targetProject = portfolioProjects[2];
+    const targetTechnology = targetProject.technologies[0];
+
+    const techButton = within(filterGroup).getByRole('button', { name: targetTechnology });
+    await user.click(techButton);
+
+    const detailsButton = screen.getByRole('button', {
+      name: `Voir les détails de ${targetProject.title}`,
+    });
+    await user.click(detailsButton);
+
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('heading', { level: 3, name: targetProject.title })).toBeInTheDocument();
+
+    await user.click(within(dialog).getByRole('button', { name: 'Fermer' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(techButton).toHaveAttribute('aria-pressed', 'true');
+    expect(detailsButton).toHaveFocus();
+  });
 });

@@ -8,9 +8,22 @@ import {
 import PortfolioModal from './PortfolioModal';
 import SafeImage from './SafeImage';
 
+const ALL_TECHNOLOGIES_FILTER = 'Tous';
+
+const availableTechnologies = [
+  ALL_TECHNOLOGIES_FILTER,
+  ...Array.from(new Set(portfolioProjects.flatMap((project) => project.technologies))),
+];
+
 const Portfolio = () => {
+  const [activeTechnology, setActiveTechnology] = useState<string>(ALL_TECHNOLOGIES_FILTER);
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [triggerElement, setTriggerElement] = useState<HTMLElement | null>(null);
+
+  const filteredProjects =
+    activeTechnology === ALL_TECHNOLOGIES_FILTER
+      ? portfolioProjects
+      : portfolioProjects.filter((project) => project.technologies.includes(activeTechnology));
 
   const handleOpenProject = (project: PortfolioProject, trigger: HTMLButtonElement) => {
     setTriggerElement(trigger);
@@ -28,18 +41,45 @@ const Portfolio = () => {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-orbitron font-bold text-white mb-6">
             Nos <span className="text-yellow-500">Réalisations</span>
           </h2>
           <div className="h-1 w-24 bg-gradient-to-r from-yellow-500 to-yellow-300 mx-auto mb-6"></div>
           <p className="text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto">
-            Découvrez quelques-unes de nos réalisations marquantes dans l'automatisation industrielle
+            Découvrez quelques-unes de nos réalisations marquantes dans l&apos;automatisation
+            industrielle
           </p>
         </div>
 
+        <div
+          role="group"
+          aria-label="Filtrer les réalisations par technologie"
+          className="flex flex-wrap justify-center gap-3 mb-12"
+        >
+          {availableTechnologies.map((technology) => {
+            const isSelected = activeTechnology === technology;
+
+            return (
+              <button
+                key={technology}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setActiveTechnology(technology)}
+                className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors duration-200 motion-reduce:transition-none focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 focus:ring-offset-gray-900 ${
+                  isSelected
+                    ? 'bg-yellow-500 text-black border-yellow-500 shadow-lg shadow-yellow-500/20'
+                    : 'bg-gray-800 text-gray-300 border-gray-700 hover:border-yellow-500/60 hover:text-white'
+                }`}
+              >
+                {technology}
+              </button>
+            );
+          })}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {portfolioProjects.map((project) => (
+          {filteredProjects.map((project) => (
             <div
               key={project.id}
               className="group bg-gray-800 border border-gray-700 rounded-2xl overflow-hidden transition-all duration-500 hover:border-yellow-500 hover:shadow-2xl hover:shadow-yellow-500/20 hover:-translate-y-2"

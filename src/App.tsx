@@ -7,6 +7,7 @@ import Services from './components/Services';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 import './index.css';
 
 function App() {
@@ -29,6 +30,7 @@ function App() {
           <Contact />
         </main>
         <Footer />
+        <ScrollToTop />
       </div>
     </MotionConfig>
   );
