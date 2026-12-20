@@ -107,7 +107,7 @@ function checkLocalAssets(paths, htmlContent, errors) {
   const componentsDir = join(paths.srcDir, 'components');
   if (statSync(componentsDir, { throwIfNoEntry: false })?.isDirectory()) {
     for (const entry of readdirSync(componentsDir)) {
-      if (!entry.endsWith('.tsx')) continue;
+      if (!entry.endsWith('.tsx') || entry.endsWith('.test.tsx') || entry.endsWith('.spec.tsx')) continue;
       const content = readFileSync(join(componentsDir, entry), 'utf8');
       sources.push({ label: `src/components/${entry}`, refs: collectLocalPaths(content, /(?:src|href|fallbackSrc)\s*=\s*["']([^"']+)["']/gi) });
     }
