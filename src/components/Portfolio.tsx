@@ -20,11 +20,11 @@ const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [triggerElement, setTriggerElement] = useState<HTMLElement | null>(null);
 
-  const filteredProjects =
-    activeTechnology === ALL_TECHNOLOGIES_FILTER
-      ? portfolioProjects
-      : portfolioProjects.filter((project) => project.technologies.includes(activeTechnology));
-
+const filteredProjects = portfolioProjects.filter((project) =>
+  activeTechnology === 'Tous' || project.technologies.includes(activeTechnology)
+);
+const resultCount = filteredProjects.length;
+const resultLabel = `${resultCount} ${resultCount > 1 ? 'réalisations' : 'réalisation'}`
   const handleOpenProject = (project: PortfolioProject, trigger: HTMLButtonElement) => {
     setTriggerElement(trigger);
     setSelectedProject(project);
@@ -41,7 +41,7 @@ const Portfolio = () => {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-12">
+        <div className="text-center mb-4">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-orbitron font-bold text-white mb-6">
             Nos <span className="text-yellow-500">Réalisations</span>
           </h2>
@@ -55,7 +55,7 @@ const Portfolio = () => {
         <div
           role="group"
           aria-label="Filtrer les réalisations par technologie"
-          className="flex flex-wrap justify-center gap-3 mb-12"
+          className="flex flex-wrap justify-center gap-3 mb-4"
         >
           {availableTechnologies.map((technology) => {
             const isSelected = activeTechnology === technology;
@@ -77,6 +77,7 @@ const Portfolio = () => {
             );
           })}
         </div>
+        <p aria-live="polite" aria-atomic="true" className="text-center text-gray-400 mb-8">{resultLabel}</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project) => (

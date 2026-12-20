@@ -181,37 +181,41 @@ describe('Portfolio et PortfolioModal', () => {
   });
 
   it('filtre la grille au clic sur une technologie et réaffiche tout via « Tous »', async () => {
-    const user = userEvent.setup();
-    render(<Portfolio />);
+  const user = userEvent.setup();
+  render(<Portfolio />);
 
-    const filterGroup = screen.getByRole('group', {
-      name: 'Filtrer les réalisations par technologie',
-    });
-    const targetProject = portfolioProjects[1];
-    const targetTechnology = targetProject.technologies[0];
-    const expectedProjects = portfolioProjects.filter((project) =>
-      project.technologies.includes(targetTechnology)
-    );
+  // Initial counter
+  expect(screen.getByText(/3 réalisations/)).toBeInTheDocument();
 
-    const techButton = within(filterGroup).getByRole('button', { name: targetTechnology });
-    const allButton = within(filterGroup).getByRole('button', { name: 'Tous' });
+  const filterGroup = screen.getByRole('group', { name: 'Filtrer les réalisations par technologie' });
+  const targetProject = portfolioProjects[1];
+  const targetTechnology = targetProject.technologies[0];
+  const expectedProjects = portfolioProjects.filter((project) => project.technologies.includes(targetTechnology));
 
-    await user.click(techButton);
+  const techButton = within(filterGroup).getByRole('button', { name: targetTechnology });
+  const allButton = within(filterGroup).getByRole('button', { name: 'Tous' });
 
-    expect(techButton).toHaveAttribute('aria-pressed', 'true');
-    expect(allButton).toHaveAttribute('aria-pressed', 'false');
+  await user.click(techButton);
 
-    const visibleTitles = screen
-      .getAllByRole('heading', { level: 3 })
-      .map((heading) => heading.textContent);
-    expect(visibleTitles).toEqual(expectedProjects.map((project) => project.title));
+  expect(techButton).toHaveAttribute('aria-pressed', 'true');
+  expect(allButton).toHaveAttribute('aria-pressed', 'false');
 
-    await user.click(allButton);
+  // Counter after filtering
+  const resultCount = expectedProjects.length;
+  const labelText = `${resultCount} ${resultCount > 1 ? 'réalisations' : 'réalisation'}`;
+  expect(screen.getByText(labelText)).toBeInTheDocument();
 
-    expect(allButton).toHaveAttribute('aria-pressed', 'true');
-    expect(techButton).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(portfolioProjects.length);
-  });
+  const visibleTitles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+  expect(visibleTitles).toEqual(expectedProjects.map((p) => p.title));
+
+  await user.click(allButton);
+
+  expect(allButton).toHaveAttribute('aria-pressed', 'true');
+  expect(techButton).toHaveAttribute('aria-pressed', 'false');
+  // Counter back to total
+  expect(screen.getByText(/3 réalisations/)).toBeInTheDocument();
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(portfolioProjects.length);
+});
 
   it('permet d’ouvrir et de fermer la modale de détail pendant qu’un filtre est actif', async () => {
     const user = userEvent.setup();
