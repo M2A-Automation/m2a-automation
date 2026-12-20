@@ -4,6 +4,13 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality:
     name: Typecheck, Lint, Tests & Build
@@ -33,3 +40,14 @@ jobs:
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Verify release bundle
+        run: npm run verify:release
+
+      - name: Upload production bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: m2a-automation-dist
+          path: dist/
+          retention-days: 14
+          if-no-files-found: error
