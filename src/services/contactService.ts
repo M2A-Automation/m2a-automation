@@ -41,20 +41,34 @@ export async function submitContactForm(payload: ContactFormPayload): Promise<vo
     );
   }
 
+  const parsedUrl = new URL(formEndpoint);
+  const accessKey = parsedUrl.searchParams.get('access_key');
+  const targetUrl = accessKey
+    ? `${parsedUrl.origin}${parsedUrl.pathname}`
+    : formEndpoint;
+
+  const bodyPayload: Record<string, string> = {
+    nom: payload.nom.trim(),
+    societe: payload.societe.trim(),
+    email: payload.email.trim(),
+    message: payload.message.trim(),
+  };
+
+  if (accessKey) {
+    bodyPayload.access_key = accessKey;
+    bodyPayload.name = bodyPayload.nom;
+    bodyPayload.subject = 'Nouvelle demande de devis — M2A Automation';
+  }
+
   let response: Response;
   try {
-    response = await fetch(formEndpoint, {
+    response = await fetch(targetUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({
-        nom: payload.nom.trim(),
-        societe: payload.societe.trim(),
-        email: payload.email.trim(),
-        message: payload.message.trim(),
-      }),
+      body: JSON.stringify(bodyPayload),
     });
   } catch {
     throw new ContactSubmissionError(
